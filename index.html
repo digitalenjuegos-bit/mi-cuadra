@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mi Cuadra</title>
+<link rel="stylesheet" href="base/base.css">
+<link rel="stylesheet" href="base/podio.css">
+<link rel="stylesheet" href="juego/juego.css">
+</head>
+<body class="ev-page mc-body en-portada">
+<section class="mc-portada" id="portada">
+  <div class="mc-fachada" id="mcFachada" aria-hidden="true"></div>
+  <h1 class="mc-logo">MI CUADRA</h1>
+  <p class="mc-lema">Tu estrategia es secreta. La de tus rivales también.</p>
+  <div id="inicio"></div>
+  <fieldset class="mc-elige"><legend>Elige tu negocio</legend><div id="mcNegocios"></div></fieldset>
+  <button class="ev-btn azul" id="mcComo" type="button">CÓMO JUGAR</button>
+</section>
+<div class="ev-overlay" id="mcComoCapa" hidden role="dialog" aria-modal="true" aria-label="Cómo jugar">
+  <div class="ev-card mc-como"><h2>CÓMO JUGAR</h2>
+    <ol>
+      <li><b>Elige una estrategia secreta.</b> Es la clave de tu negocio.</li>
+      <li><b>Responde.</b> Si aciertas, vendes y abres una caja. Varios aciertos seguidos aumentan la venta.</li>
+      <li><b>Abre una de tres cajas.</b> Puede traer clientes, una mejora del local, un día flojo o la oportunidad de competir.</li>
+      <li><b>Compite:</b> escoge a un rival, lee la pista y deduce su estrategia. Si aciertas, te llevas parte de su dinero.</li>
+      <li><b>Cuídate:</b> a ti también pueden deducirte.</li>
+      <li><b>Gana quien tenga más dinero</b> cuando el reloj llegue a cero. Tu nota sale solo de tus aciertos.</li>
+    </ol>
+    <div class="ev-row"><button class="ev-btn verde" id="mcComoCerrar" type="button">ENTENDIDO</button></div></div>
+</div>
+<main id="juego" hidden>
+  <header class="mc-barra">
+    <div class="mc-dato mc-plata"><small>Dinero</small><b id="mcCaja">$0</b></div>
+    <div class="mc-dato"><small>Venta</small><b id="mcVenta">$20</b></div>
+    <div class="mc-dato"><small>Preguntas</small><b id="mcPreg">0 / 0</b></div>
+    <div class="mc-dato" id="mcRelojCaja" hidden><small>Quedan</small><b id="mcReloj"></b></div>
+    <button class="mc-ico" id="mcMudo" type="button" aria-label="Sonido">🔊</button>
+  </header>
+  <div class="mc-evento" id="mcEvento" role="status" hidden></div>
+  <section class="mc-calle" aria-label="Tu negocio"><div class="mc-local" id="mcLocal"></div><div class="mc-fila" id="mcFila" aria-hidden="true"></div>
+    <div class="mc-secreto" id="mcSecreto"></div><div class="mc-puesto" id="mcPuesto" hidden></div><div class="mc-vuela" id="mcVuela" aria-hidden="true"></div></section>
+  <section class="mc-panel" id="mcPanel"></section>
+  <div class="mc-aviso" id="mcAviso" role="status" hidden></div>
+</main>
+<div id="final"></div>
+<script type="module" src="juego/juego.js"></script>
+</body>
+</html>
