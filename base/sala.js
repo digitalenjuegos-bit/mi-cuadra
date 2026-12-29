@@ -212,7 +212,7 @@ async function entrar({ sesion, personaje = '' }) {
       ov.innerHTML = '<div class="ev-card"><h2>SALA DE ESPERA</h2><p class="sala-sub">Estás dentro como <b></b> Todos empiezan a la vez cuando tu docente lo indique.</p><p class="sala-regla"></p>' +
         '<p class="sala-n" aria-live="polite"></p><div class="sala-lista"></div><p class="sala-aviso" hidden></p><button class="ev-btn gris" type="button" hidden>JUGAR SIN SALA</button></div>';
       document.body.append(ov);
-      ov.querySelector('b').textContent = yo.nombre + '.'; ov.querySelector('.sala-regla').textContent = reglaDe(viva.op);
+      ov.querySelector('b').textContent = yo.nombre.replace(/\.$/, '') + '.'; ov.querySelector('.sala-regla').textContent = reglaDe(viva.op);
       const n = ov.querySelector('.sala-n'), lista = ov.querySelector('.sala-lista'), aviso = ov.querySelector('.sala-aviso'), boton = ov.querySelector('button');
       let fin = false, fallos = 0, bien = Date.now(), latidoVal, latidoT = Date.now();
       const cerrar = r => { if (fin) return; fin = true; ov.remove(); listo(r); };
@@ -288,6 +288,8 @@ async function entrar({ sesion, personaje = '' }) {
       fuera = true;
       try { return await conLimite((async () => { if (enVuelo) await enVuelo.catch(() => {}); await enviar({ fin: true }); if (!(await mirar())) return null; if (ultima.estado === 'fin') darPodio(); return ultima; })(), 5000); } catch (err) { return null; }
     },
+    /* Esta copia deja la sala sin avisar a nadie: el mismo jugador sigue en otro equipo */
+    soltar() { fuera = true; cerrada = true; },
     /* Después de terminar(): sigue mirando para que el puesto de la pantalla final no quede viejo. f(sala) en cada cambio y
        f(null) si el docente la cierra. Se detiene con el podio, con el cierre, o cuando sigue() dice que ya no hace falta. */
     async seguir(f, sigue = () => true) {

@@ -299,6 +299,7 @@ export function iniciarSalaDocente({ color, mapa, calificador, podio } = {}) {
     await Store.cerrarSala(corrio ? { id: deja.id, a, j: deja.jugadores.map(({ id, nombre, personaje, pos, puntos, llegada, lugar }) => ({ id, nombre, personaje: personaje || '', pos, puntos, llegada, lugar })) } : null);
     if (corrio) setTimeout(async () => { try { const c = await Store.getSalaCierre(); if (c && c.id === deja.id) await Store.borrarSalaCierre(); } catch (e) {} }, 600000);   /* diez minutos, por si alguien tenía la pantalla apagada */
     if (await Store.getSalaId().catch(() => null)) throw new Error('la sala no se borró');
+    [4000, 15000].forEach(ms => setTimeout(() => { if (!sala && !ocupado) Store.barrerSala().catch(() => {}); }, ms));
     /* Cerrar la sala cierra el juego entero: también se detiene quien jugaba fuera de ella (otro tema, otro curso o sin sala) y nadie vuelve a entrar. ABRIR SALA lo activa otra vez */
     let apagado = false; for (let k = 0; k < 3 && !apagado; k++) { try { estado = await Store.activarJuego(false); estadoT = Date.now(); apagado = true; } catch (e) { await new Promise(r => setTimeout(r, 1000)); } }
     if (corrio) previa = { id: deja.id, curso: deja.curso || '' };

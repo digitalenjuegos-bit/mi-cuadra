@@ -32,6 +32,7 @@ export function musica(on, etapa = 0, final = false, noche = false) {
   tic();
 }
 export const sonar = {
+  tecla() { tono(1700 + Math.random() * 900, 0.018, { tipo: 'square', vol: 0.012 }); },
   hito() { [659, 880, 1175, 1568].forEach((f, i) => tono(f, 0.12, { tipo: 'square', vol: 0.05, a: i * 0.06 })); },
   salto() { tono(330, 0.14, { tipo: 'square', vol: 0.05, fin: 660 }); },
   aterrizar() { tono(140, 0.07, { tipo: 'triangle', vol: 0.1 }); },

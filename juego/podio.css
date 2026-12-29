@@ -1,0 +1,6 @@
+/* El podio de la base, teñido de verde terminal */
+.podio { background: radial-gradient(circle at 50% 40%, #17522b, #030b06 75%); }
+.podio .pd-escena { background: linear-gradient(#1f9a4d, #1f9a4d), var(--dir) center / cover; background-blend-mode: color, normal; } .pd-escena::after { background: #020a05; }
+.pd-titulo b, .pd-titulo span, .pd-placa b { font-family: ui-monospace, Menlo, Consolas, monospace; font-style: normal; } .pd-titulo b { color: #7dffb4; -webkit-text-stroke-color: #04140b; transform: none; } .pd-titulo span { background: #04140bdd; }
+.pd-placa { background: #06190d; border-color: #39e58c; border-radius: .3cqw; } .pd-placa1 { background: #39e58c; color: #04140b; border-color: #fff; } .pd-placa1 em { color: #04140b; }
+.pd-luces i { background: linear-gradient(#7dffb466, transparent 85%); }

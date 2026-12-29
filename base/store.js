@@ -98,6 +98,8 @@ export const getSalaQuien = () => fb(G + 'sala/quien');
 export const abrirSala = viva => fb(G + 'sala', 'PUT', { viva }, MUDO);   /* borra la anterior */
 /* cierre (opcional): puestos finales. Reemplaza a la sala para que todos los equipos muestren el mismo podio */
 export const cerrarSala = cierre => cierre ? fb(G + 'sala', 'PUT', { cierre }, MUDO) : fb(G + 'sala', 'DELETE');
+/* Una posición que ya iba en camino al cerrar deja una sala sin id (con las reglas abiertas): se borra. Con id es una sala de verdad y no se toca */
+export async function barrerSala() { const v = await getSala(); if (v ? v.id : !(await getSalaQuien())) return; await fb(G + 'sala/viva', 'DELETE'); await fb(G + 'sala/quien', 'DELETE'); }
 export const getSalaCierre = () => fb(G + 'sala/cierre');
 export const borrarSalaCierre = () => fb(G + 'sala/cierre', 'DELETE');
 export const saveSalaCampo = (campo, v) => fb(G + 'sala/viva/' + campo, 'PUT', v, MUDO);

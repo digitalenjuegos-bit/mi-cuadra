@@ -61,6 +61,7 @@ export async function flushPending() {
   const quedan = () => ls.get(PENDING, {});
   for (const k of keys) { try { if (await enviarNota(p[k])) sent++; const q = quedan(); if (q[k] && q[k].timestamp === p[k].timestamp) delete q[k]; ls.set(PENDING, Object.keys(q).length ? q : null); } catch (e) {} }
   pendingBusy = false;
+  if (sent) { const m = document.querySelector('.evf-save.pendiente'); if (m) { m.textContent = '✔ Volvió el internet: tu resultado ya está guardado.'; m.classList.remove('pendiente'); m.classList.add('ok'); } }
   if (sent) toast(sent === 1 ? '✔ Se envió al docente un resultado que había quedado pendiente.' : '✔ Se enviaron al docente ' + sent + ' resultados pendientes.');
   if (Object.keys(quedan()).length) retry();
   return sent;
@@ -417,6 +418,8 @@ export async function iniciarEvaluacion(opts = {}) {
         const bien = prev ? prev.ok : ok;   /* al fallar siempre se muestra la correcta, también en las tareas (decisión del docente, 25-dic-2026) */
         return { ok: bien, correctaIdx: v.answerIdx, explicacion: v.explanation, yaRespondida: !!prev };
       },
+      /* false = el intento se abrió en otro equipo, o el docente lo reinició. Sin red se supone que sí */
+      async sigueMio() { if (!sync || done || terminando) return true; try { return await sync.mio(); } catch (e) { return true; } },
       guardarEstado(estado) { if (done || terminando) return; rec.estado = estado; save(); },   /* ya terminada: no reabrir el intento */
       /* sobre: 'respondidas' = la partida acabó antes que las preguntas (juegos por tiempo en la sala): aciertos entre lo respondido.
          'aparecidas' = entre las preguntas que le salieron (`vistas`): la que dejó pasar cuenta como error; la que nunca salió, no */

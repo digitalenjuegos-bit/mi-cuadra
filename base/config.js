@@ -11,29 +11,29 @@
 import { plata } from '../juego/reglas.js';
 export const JUEGO = {
   id: 'mi-cuadra',          /* minúsculas y guiones; nunca cambiarlo con notas guardadas */
-  titulo: 'Mi Cuadra',
+  titulo: 'Cripto Cuadra',
   subtitulo: 'Economía IB',
   rankingMax: 10,
   maxPreguntas: 20,
-  palabraJugador: 'comerciante',
-  palabraJugadores: 'comerciantes',
-  /* Sala en línea: puntos = dinero. En cada posición viajan las preguntas respondidas (lugar) y la estrategia (dy) */
+  palabraJugador: 'hacker',
+  palabraJugadores: 'hackers',
+  /* Sala en línea: puntos = cripto. En cada posición viajan las preguntas respondidas (lugar) y la contraseña corrida, con cortafuegos y calma (dy: sellar en reglas.js) */
   sala: { soloEnLinea: true, orden: 'puntos', reloj: 'si', adelanto: 7000, unidad: '', rotulo: 'Vas', valor: j => plata(j.puntos), detalle: j => plata(j.puntos),
-    regla: 'Elige una estrategia secreta. Cada acierto te deja vender y abrir una de tres cajas. Si te toca competir, deduce la estrategia de un rival y llévate parte de su dinero. Gana quien tenga más dinero cuando el reloj llegue a cero. La nota sale solo de los aciertos.',
+    regla: 'Elige una contraseña secreta. Cada acierto te da cripto y te deja abrir una de tres salidas ocultas. Si te toca hackear, descifra la contraseña de un rival y llévate parte de su cripto. Gana quien tenga más cripto cuando el reloj llegue a cero. La nota sale solo de los aciertos.',
     /* El docente cambia el mercado durante la partida (juego/reglas.js, EVENTOS) */
     opciones: [
-      { clave: 'impuesto', etiqueta: '🧾 IMPUESTO', ayuda: 'Una cuarta parte de las ventas va al Estado.', regla: 'Hay un impuesto a las ventas.' },
-      { clave: 'subsidio', etiqueta: '🤝 SUBSIDIO', ayuda: 'Las mejoras del local valen el doble.', regla: 'Hay un subsidio a la inversión.' },
-      { clave: 'recesion', etiqueta: '📉 RECESIÓN', ayuda: 'Las ventas caen; las de precio bajo caen menos.', regla: 'Hay recesión.' },
-      { clave: 'moda', etiqueta: '🔥 BOOM', ayuda: 'Las ventas suben 40 %.', regla: 'Hay un boom de demanda.' }],
+      { clave: 'impuesto', etiqueta: '🧾 IMPUESTO', ayuda: 'Una cuarta parte de lo que minan va al Estado.', regla: 'Hay un impuesto.' },
+      { clave: 'subsidio', etiqueta: '🤝 SUBSIDIO', ayuda: 'Las mejoras de equipo valen el doble.', regla: 'Hay un subsidio al equipo.' },
+      { clave: 'recesion', etiqueta: '📉 CAÍDA', ayuda: 'Cada acierto deja 30 % menos.', regla: 'El mercado cayó.' },
+      { clave: 'moda', etiqueta: '🔥 AUGE', ayuda: 'Cada acierto deja 40 % más.', regla: 'El mercado está en auge.' }],
     tiempos: { campos: [{ clave: 'min', etiqueta: '3 · Duración de la partida', opciones: [5, 7, 10, 12, 15, 20].map(m => [m, m + ' minutos']), defecto: 10 }],
-      calcular: (v, a, preguntas) => ({ dura: v.min * 60, final: 0, texto: 'Con ' + preguntas + ' preguntas de evaluación hay unos ' + Math.round(v.min * 60 / preguntas) + ' segundos para cada una, con su caja.' + (v.min * 60 / preguntas < 25 ? ' Es poco: usa menos preguntas o más minutos.' : ' Quien termine antes sigue con preguntas extra, que no cambian la nota.') }) },
-    podio: { dir: 'juego/podio/', figuras: ['panaderia', 'heladeria', 'taller', 'jugos', 'libreria', 'floristeria'],
-      nombres: { panaderia: 'Panadería', heladeria: 'Heladería', taller: 'Taller de bicis', jugos: 'Juguería', libreria: 'Librería', floristeria: 'Floristería' } } },
+      calcular: (v, a, preguntas) => ({ dura: v.min * 60, final: 60, texto: 'Con ' + preguntas + ' preguntas de evaluación hay unos ' + Math.round(v.min * 60 / preguntas) + ' segundos para cada una, con su salida.' + (v.min * 60 / preguntas < 25 ? ' Es poco: usa menos preguntas o más minutos.' : ' Quien termine antes sigue con preguntas extra, que no cambian la nota.') }) },
+    podio: { dir: 'juego/podio/', figuras: ['chip', 'bit', 'cable', 'radar', 'glitch', 'capucha'],
+      nombres: { chip: 'Chip', bit: 'Bit', cable: 'Cable', radar: 'Radar', glitch: 'Glitch', capucha: 'Sombra' } } },
   metricas: [
     { clave: 'respuesta', etiqueta: 'Tiempo de respuesta', formato: 'tiempo', orden: 'asc' },   /* solo de los aciertos; nunca toca la nota */
-    { clave: 'valor', etiqueta: 'Dinero ($)', formato: 'numero', orden: 'desc' },
-    { clave: 'golpes', etiqueta: 'Rivales deducidos', formato: 'numero', orden: 'desc' }
+    { clave: 'valor', etiqueta: 'Cripto', formato: 'numero', orden: 'desc' },
+    { clave: 'golpes', etiqueta: 'Hackeos logrados', formato: 'numero', orden: 'desc' }
   ],
   ajustesExtra: [
     { clave: 'velocidad', etiqueta: 'Velocidad de respuesta en el ranking (no afecta la nota)', opciones: [['60', 'Cuenta, máximo 60 s por pregunta'], ['90', 'Cuenta, máximo 90 s por pregunta'], ['120', 'Cuenta, máximo 2 min por pregunta'], ['180', 'Cuenta, máximo 3 min por pregunta'], ['no', 'No cuenta']], defecto: '90' }

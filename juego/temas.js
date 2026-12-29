@@ -1,51 +1,51 @@
-/* Temas de desafío para la sala: composiciones propias en estilo de consola de 8 bits (dos ondas cuadradas, bajo triangular y percusión).
-   Se calculan aquí, sin archivos ni grabaciones. Cada uno: 32 compases que se repiten sin corte. */
+/* Música de «Cripto Cuadra»: electrónica oscura de ambiente hacker. Composición propia, calculada aquí, sin archivos ni grabaciones.
+   Los cuatro ids son los que usa musica.js: mercado = espera y podio · d1 = primera mitad · d2 = segunda mitad · d3 = último minuto.
+   Cada compás tiene 16 pasos. bajo: semitonos sobre la raíz (. = silencio) · arp: notas del acorde (0-2, 3-5 una octava arriba) */
 export const TEMAS = {
-  d1: { nombre: 'Desafío', bpm: 150, acordes: ['Em Em C D Em G C B', 'C D Em Em C D B B'], voz: [
-    ['E5:2 B4:2 E5:1 F#5:1 G5:2 F#5:2 E5:2 D5:2 B4:2', 'E5:3 G5:3 B5:4 A5:2 G5:2 F#5:2', 'G5:3 E5:3 C5:4 E5:2 G5:2 C6:2', 'B5:3 A5:3 F#5:4 D5:2 F#5:2 A5:2', 'B5:2 G5:2 E5:2 G5:2 B5:3 E6:3 D6:2', 'D6:3 B5:3 G5:4 B5:2 A5:2 G5:2', 'E5:2 G5:2 C6:4 B5:2 A5:2 G5:2 E5:2', 'F#5:4 D#5:4 F#5:2 A5:2 B5:4'],
-    ['G5:6 E5:2 G5:4 C6:4', 'A5:6 F#5:2 A5:4 D6:4', 'B5:6 G5:2 E5:4 G5:4', 'B5:2 A5:2 G5:2 F#5:2 E5:4 -:4', 'C6:6 B5:2 A5:4 G5:4', 'A5:6 D6:2 C6:4 A5:4', 'B5:3 F#5:3 D#5:2 F#5:4 A5:4', 'B5:8 -:2 B4:2 D#5:2 F#5:2']] },
-  d2: { nombre: 'A toda marcha', bpm: 164, acordes: ['Am F G Am Dm Am E E', 'F G C Am F G E E'], voz: [
-    ['A4:1 C5:1 E5:2 A5:4 G5:2 E5:2 C5:2 E5:2', 'F5:3 A5:3 C6:4 A5:2 F5:2 C5:2', 'G5:3 D5:3 B4:4 D5:2 G5:2 B5:2', 'A5:4 E5:2 C5:2 E5:4 -:4', 'D5:2 F5:2 A5:2 D6:4 C6:2 A5:2 F5:2', 'E5:2 A5:2 C6:2 E6:4 C6:2 A5:2 E5:2', 'G#5:3 B5:3 E6:4 D6:2 B5:2 G#5:2', 'E5:4 F#5:2 G#5:2 B5:4 -:4'],
-    ['A5:6 C6:6 F5:4', 'B5:6 D6:6 G5:4', 'E6:6 D6:2 C6:4 G5:4', 'A5:4 C6:4 E6:4 C6:4', 'F5:2 A5:2 C6:4 A5:2 C6:2 F6:4', 'G5:2 B5:2 D6:4 B5:2 D6:2 G6:4', 'E6:4 D6:4 B5:4 G#5:4', 'E5:2 G#5:2 B5:2 D6:2 E6:8']] },
-  d3: { nombre: 'Duelo final', bpm: 172, acordes: ['Dm Dm A# C Gm Dm A A', 'A# C Dm F Gm A# A A'], voz: [
-    ['D5:2 D5:1 F5:1 D5:2 A5:2 G5:2 F5:2 E5:2 C5:2', 'D5:2 D5:1 F5:1 A5:2 D6:4 C6:2 A5:2 F5:2', 'A#5:3 F5:3 D5:2 F5:4 A#5:4', 'G5:3 E5:3 C5:2 E5:4 G5:4', 'A#5:2 G5:2 D5:2 G5:2 A#5:4 D6:4', 'A5:2 F5:2 D5:2 F5:2 A5:4 D6:4', 'C#6:3 A5:3 E5:2 G5:4 E5:4', 'A5:2 -:2 A5:2 -:2 C#6:4 E6:4'],
-    ['D6:8 C6:4 A#5:4', 'E6:8 D6:4 C6:4', 'F6:6 E6:2 D6:4 A5:4', 'C6:6 A5:2 F5:4 A5:4', 'A#5:4 D6:4 G5:4 A#5:4', 'D6:4 F6:4 A#5:4 D6:4', 'E6:3 C#6:3 A5:2 C#6:4 E6:4', 'A5:2 C#6:2 E6:2 G6:2 A6:8']] }
+  mercado: { nombre: 'Conexión', bpm: 84, compases: 16, acordes: 'Am Am F F Dm Dm E E', bajo: ['0.......0.....0.', '0.......0...7...'], arp: '0..2..4...5..1..', bombo: 'x.........x.....', palma: '................', hat: '....x.......x...', corte: 420, pad: 0.075, arpV: 0.05, bajoV: 0.17 },
+  d1: { nombre: 'Infiltración', bpm: 112, compases: 32, acordes: 'Am Am F G Am Am Dm E', bajo: ['0.00.00.0.00.0c0', '0.00.0c00.00.7c0'], arp: '0.24.2.5.42.0.1.', bombo: 'x...x...x...x...', palma: '....x.......x...', hat: '..x...x...x...xx', corte: 700, pad: 0.05, arpV: 0.055, bajoV: 0.17,
+    voz: ['A4:6 C5:2 E5:8', 'D5:6 C5:2 A4:8', 'F4:6 A4:2 C5:8', 'B4:6 D5:2 G4:8', 'A4:6 E5:2 G5:8', 'E5:4 D5:4 C5:8', 'D5:6 F5:2 A5:8', 'G#5:8 E5:8'] },
+  d2: { nombre: 'Alerta de intrusión', bpm: 126, compases: 32, acordes: 'Am A# Am G Am A# F E', bajo: ['0c00c00c0c00c0cc', '0c00c00c0c0c7c0c'], arp: '024542024542153.', bombo: 'x...x...x...x.x.', palma: '....x.......x...', hat: 'x.xxx.xxx.xxx.xx', corte: 1050, pad: 0.045, arpV: 0.06, bajoV: 0.165,
+    voz: ['E5:3 E5:3 C5:2 A4:8', 'F5:3 F5:3 D5:2 A#4:8', 'E5:3 A5:3 G5:2 E5:8', 'D5:3 G5:3 F5:2 D5:8', 'A5:3 A5:3 E5:2 C5:8', 'A#5:3 F5:3 D5:2 F5:8', 'C6:3 A5:3 F5:2 A5:8', 'B5:4 G#5:4 E5:8'] },
+  d3: { nombre: 'Último minuto', bpm: 140, compases: 32, acordes: 'Dm Dm A# A Dm Dm Gm A', bajo: ['0c0c0c0c0c0c0c0c', '0c0c0c0c0c7c0c7c'], arp: '0245424502454254', bombo: 'x...x...x...x.xx', palma: '....x.......x.xx', hat: 'xxxxxxxxxxxxxxxx', corte: 1500, pad: 0.04, arpV: 0.06, bajoV: 0.16, sirena: true,
+    voz: ['D5:2 D5:2 F5:2 D5:2 A5:8', 'G5:2 F5:2 E5:2 F5:2 D5:8', 'A#5:2 A5:2 F5:2 D5:2 F5:8', 'E5:2 G5:2 A5:2 C#6:2 A5:8', 'D6:2 D6:2 A5:2 F5:2 D5:8', 'F5:2 A5:2 D6:2 F6:2 D6:8', 'G5:2 A#5:2 D6:2 A#5:2 G5:8', 'C#6:4 E6:4 A5:8'] }
 };
-/* Música de mercado: marimba, bajo y maraca. La usan el juego fuera de la sala (sonido.js) y, para que suene igual en todos los equipos, la sala */
-export const CORO = [0, 0, 5, 5, 7, 7, 0, 7], MEL = ['0.47.4.', '9.7.4.2.', '5.9.c.9.', '7.5.2...', '7.b.e.b.', '9.7.5.4.', '0.4.7.9.', '7...2...'];
-export const NOMBRES = { mercado: 'Mercado', d1: 'Desafío', d2: 'A toda marcha', d3: 'Duelo final' };
+export const NOMBRES = Object.fromEntries(Object.entries(TEMAS).map(([k, t]) => [k, t.nombre]));
 export const HZ = 32000;
 const N = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'], midi = n => N.indexOf(n.slice(0, -1)) + 12 * (Number(n.slice(-1)) + 1), hz = m => 440 * Math.pow(2, (m - 69) / 12);
 const acorde = a => { const menor = a.endsWith('m'), r = N.indexOf(menor ? a.slice(0, -1) : a); return [r, r + (menor ? 3 : 4), r + 7]; };
-export const duracion = id => { if (id === 'mercado') return Math.round(HZ * 30 / 104) * 128 / HZ; const paso = Math.round(HZ * 15 / TEMAS[id].bpm); return paso * 512 / HZ; };
+const pasoDe = T => Math.round(HZ * 15 / T.bpm);
+export const duracion = id => pasoDe(TEMAS[id]) * 16 * TEMAS[id].compases / HZ;
 /* Devuelve el tema como muestras. respiro(): pausa entre compases para no frenar el juego */
-async function mercado(respiro) {
-  const paso = Math.round(HZ * 30 / 104), L = paso * 128, S = new Float32Array(L), nota = n => 261.6 * Math.pow(2, n / 12); let sem = 7;
-  const son = (en, f, dur, vol, tri) => { const k = Math.log(vol / 0.0004) / dur, d = f / HZ; let x = 0.25; for (let i = 0; i < dur * HZ; i++) { x += d; if (x >= 1) x -= 1; const s = i / HZ; S[(en + i) % L] += (tri ? 4 * Math.abs(x - 0.5) - 1 : Math.sin(6.2832 * d * i)) * vol * Math.min(1, i / 120) * Math.exp(-k * s); } };
-  for (let i = 0; i < 128; i++) { const k = i >> 3 & 7, s = i & 7, m = MEL[k][s], b = CORO[k], en = i * paso;
-    if (m && m !== '.') { const n = parseInt(m, 16) + (i >> 6 & 1 && s % 4 === 0 ? 12 : 0); son(en, nota(n), 0.32, 0.6); son(en, nota(n) * 4, 0.07, 0.15); }
-    if (s === 0 || s === 3 || s === 6) son(en, nota(b - 24 + (s === 6 ? 7 : 0)), 0.49, 0.9, true);
-    if (s === 2 || s === 5) [0, 4, 7].forEach(n => son(en, nota(b - 12 + n), 0.14, 0.17, true));
-    let a = 0; for (let j = 0; j < HZ * 0.045; j++) { sem = sem * 16807 % 2147483647; const r = sem / 1073741823 - 1; S[(en + j) % L] += (r - a) * (s % 2 ? 0.05 : 0.09) * Math.exp(-j / HZ * 90); a = r; }
-    if (respiro && s === 7) await respiro(); }
-  return S;
-}
 export async function componer(id, respiro = null) {
-  if (id === 'mercado') return mercado(respiro);
-  const T = TEMAS[id], paso = Math.round(HZ * 15 / T.bpm), L = paso * 512, S = new Float32Array(L), blep = (t, d) => t < d ? (t /= d, t + t - t * t - 1) : t > 1 - d ? (t = (t - 1) / d, t * t + t + t + 1) : 0;
-  const cuadrada = (en, largo, m, vol, ancho, cae, vib) => { const d0 = hz(m) / HZ, n = Math.floor(largo); let f = 0; for (let i = 0; i < n; i++) { const s = i / HZ, d = vib && s > 0.16 ? d0 * (1 + 0.006 * Math.sin(s * 38)) : d0; f += d; if (f >= 1) f -= 1; let y = (f < ancho ? 1 : -1) + blep(f, d) - blep((f - ancho + 1) % 1, d) - (2 * ancho - 1); S[(en + i) % L] += y * vol * Math.min(1, i / 60, (n - i) / 200) * (0.45 + 0.55 * Math.exp(-s * cae)); } };
-  const triangulo = (en, largo, m, vol) => { const d = hz(m) / HZ, n = Math.floor(largo); let f = 0.25; for (let i = 0; i < n; i++) { f += d; if (f >= 1) f -= 1; S[(en + i) % L] += (4 * Math.abs(f - 0.5) - 1) * vol * Math.min(1, i / 50, (n - i) / 250); } };
-  let sem = 7; const azar = () => (sem = sem * 16807 % 2147483647) / 1073741823 - 1;
-  const bombo = en => { let f = 0; for (let i = 0; i < HZ * 0.13; i++) { const s = i / HZ; f += (48 + 130 * Math.exp(-s * 38)) / HZ; S[(en + i) % L] += Math.sin(f * 6.2832) * 0.5 * Math.exp(-s * 24); } };
-  const caja = en => { let a = 0; for (let i = 0; i < HZ * 0.12; i++) { const s = i / HZ, r = azar(); a += (r - a) * 0.55; S[(en + i) % L] += (a * 0.34 + Math.sin(s * 1200) * 0.12 * Math.exp(-s * 40)) * Math.exp(-s * 26); } };
-  const platillo = (en, vol, cae) => { let a = 0; for (let i = 0; i < HZ * 4 / cae; i++) { const r = azar(), y = r - a; a = r; S[(en + i) % L] += y * vol * Math.exp(-i / HZ * cae); } };
-  for (let c = 0; c < 32; c++) {
-    const parte = c >> 4, doble = (c >> 3 & 1) === 1, k = c % 8, en = c * 16 * paso, A = acorde(T.acordes[parte].split(' ')[k]); let p = 0;
-    for (const x of T.voz[parte][k].split(' ')) { const [n, l] = x.split(':'), q = Number(l); if (n !== '-') { const t = en + p * paso, m = midi(n), largo = q * paso * 0.92; cuadrada(t, largo, m, 0.15, 0.25, 5, q > 3); cuadrada(t + 3 * paso, largo, m, 0.045, 0.125, 7, false); if (doble) cuadrada(t, largo, m - 12, 0.06, 0.5, 6, false); } p += q; }
-    for (let s = 0; s < 16; s++) { const t = en + s * paso; cuadrada(t, paso * 0.8, 60 + A[s % 3] % 12 + (s % 6 > 2 ? 12 : 0), parte ? 0.05 : 0.036, 0.125, 16, false);
-      const grave = 36 + A[0] % 12 - (A[0] % 12 > 7 ? 12 : 0); if (s % 4 !== 1) triangulo(t, paso * (s % 4 === 0 ? 1.7 : 0.85), grave + (s % 8 === 6 ? 12 : s % 8 === 7 ? 7 : 0), 0.27);
-      const calma = parte && !doble; if (calma ? s === 0 || s === 8 : s % 8 === 0 || s === 6 || (doble && s === 14)) bombo(t); if (s % 8 === 4 || (k === 7 && s > 11)) caja(t); if (s % 2 === 0) platillo(t, s % 4 === 2 ? 0.045 : 0.028, 60); }
-    if (k === 0) platillo(en, 0.07, 7); if (respiro) await respiro();
+  const T = TEMAS[id], paso = pasoDe(T), L = paso * 16 * T.compases, S = new Float32Array(L);
+  const blep = (t, d) => t < d ? (t /= d, t + t - t * t - 1) : t > 1 - d ? (t = (t - 1) / d, t * t + t + t + 1) : 0;
+  /* Sierra con filtro que se cierra: bajo, arpegio y voz. eco: pasos hasta la repetición */
+  const sierra = (en, largo, m, vol, { corte = 900, abre = 2.5, cae = 9, res = 0.5, ancho = 0, eco = 0 } = {}) => {
+    const d = hz(m) / HZ, d2 = d * 1.006, n = Math.floor(largo), cola = Math.min(300, n >> 2), e1 = eco * paso; let f = 0.3, g = 0.7, a = 0, b = 0;
+    for (let i = 0; i < n; i++) { const s = i / HZ; f += d; if (f >= 1) f -= 1; g += d2; if (g >= 1) g -= 1; let y = 2 * f - 1 - blep(f, d); if (ancho) y = (y + 2 * g - 1 - blep(g, d2)) * 0.6;
+      const w = Math.min(0.9, 6.2832 * corte * (1 + abre * Math.exp(-s * cae)) / HZ); a += w * (y - a + res * (a - b)); b += w * (a - b); const v = b * vol * Math.min(1, i / 70, (n - i) / cola); S[(en + i) % L] += v; if (e1) { S[(en + i + e1) % L] += v * 0.38; S[(en + i + 2 * e1) % L] += v * 0.15; } } };
+  const colchon = (en, largo, notas, vol) => { const fs = notas.flatMap(m => [hz(m) / HZ * 0.997, hz(m) / HZ * 1.004]), ph = fs.map((_, i) => i * 0.17); let a = 0, b = 0; for (let i = 0; i < largo; i++) { let y = 0; for (let k = 0; k < fs.length; k++) { ph[k] += fs[k]; if (ph[k] >= 1) ph[k] -= 1; y += 2 * ph[k] - 1; } const w = 6.2832 * (T.corte * 0.7 + 180 * Math.sin(i / largo * 3.1416)) / HZ; a += w * (y / 3 - a); b += w * (a - b); S[(en + i) % L] += b * vol * Math.min(1, i / 5000, (largo - i) / 5000); } };
+  let sem = 11; const azar = () => (sem = sem * 16807 % 2147483647) / 1073741823 - 1;
+  const bombo = en => { let f = 0; for (let i = 0; i < HZ * 0.2; i++) { const s = i / HZ; f += (44 + 150 * Math.exp(-s * 42)) / HZ; S[(en + i) % L] += Math.sin(f * 6.2832) * 0.5 * Math.exp(-s * 15); } };
+  const palma = en => { let a = 0; for (let i = 0; i < HZ * 0.18; i++) { const s = i / HZ, r = azar(); a += (r - a) * 0.6; S[(en + i) % L] += (r - a) * 0.3 * Math.exp(-s * 24) * (s < 0.024 ? 0.4 + 0.6 * Math.exp(-(s % 0.008) * 400) : 1); } };
+  const hat = (en, vol) => { let a = 0; for (let i = 0; i < HZ * 0.05; i++) { const r = azar(), y = r - a; a = r; S[(en + i) % L] += y * vol * Math.exp(-i / HZ * 85); } };
+  /* Pitidos de datos: agudos muy breves, como un equipo leyendo */
+  const datos = (en, n) => { for (let k = 0; k < n; k++) { const f = 1400 + 260 * Math.floor((azar() + 1) * 5), t = en + Math.floor(k * paso / 2); for (let i = 0; i < HZ * 0.03; i++) S[(t + i) % L] += (Math.sin(i * f * 6.2832 / HZ) > 0 ? 1 : -1) * 0.016 * Math.min(1, i / 40, (960 - i) / 200); } };
+  const barrido = (en, largo) => { let a = 0; for (let i = 0; i < largo; i++) { const k = i / largo; a += (0.02 + 0.5 * k * k) * (azar() - a); S[(en + i) % L] += a * 0.13 * k * k * Math.min(1, (largo - i) / 400); } };
+  const sirena = (en, largo) => { let f = 0; for (let i = 0; i < largo; i++) { f += (520 + 170 * Math.sin(i / largo * 12.566)) / HZ; S[(en + i) % L] += Math.sin(f * 6.2832) * 0.022 * Math.min(1, i / 3000, (largo - i) / 3000); } };
+  const ac = T.acordes.split(' ');
+  for (let c = 0; c < T.compases; c++) {
+    const k = c % 8, en = c * 16 * paso, A = acorde(ac[k]), raiz = 33 + (A[0] - 9 + 12) % 12, tramo = c >> 3, calma = T.compases > 16 && tramo === 2 && k < 4, B = T.bajo[k % 2];   /* tramo 2: el ritmo se retira y vuelve */
+    colchon(en, 16 * paso, A.map(x => 57 + (x - 9 + 12) % 12), T.pad * (calma ? 1.5 : 1)); if (T.sirena && k % 4 === 3) sirena(en, 16 * paso); if (k === 7) barrido(en + 8 * paso, 8 * paso); if (k % 2 === 1) datos(en + 12 * paso, 7);
+    for (let s = 0; s < 16; s++) { const t = en + s * paso, b = B[s], p = T.arp[s];
+      if (b !== '.' && !(calma && s % 4)) sierra(t, paso * (B[s + 1] === '.' ? 1.8 : 0.9), raiz + parseInt(b, 16), T.bajoV, { corte: T.corte * 0.55, abre: 3 + tramo * 0.5, cae: 14, res: 0.9 });
+      if (p !== '.') sierra(t, paso * 0.85, 69 + (A[p % 3] - 9 + 12) % 12 + (p > 2 ? 12 : 0) - (tramo === 0 && T.compases > 16 ? 12 : 0), T.arpV, { corte: T.corte * 1.6, abre: 2, cae: 18, eco: 3 });
+      if (T.bombo[s] === 'x' && !(calma && s)) bombo(t); if (T.palma[s] === 'x' && !calma && c > 1) palma(t); if (T.hat[s] === 'x' && (tramo || T.compases === 16 || k > 3)) hat(t, s % 4 === 2 ? 0.07 : 0.035); }
+    if (T.voz && (tramo === 1 || tramo === 3)) { let p = 0; for (const x of T.voz[k].split(' ')) { const [n, l] = x.split(':'); sierra(en + p * paso, l * paso * 0.93, midi(n), 0.085, { corte: 1500, abre: 1, cae: 4, ancho: 1, eco: 3 }); p += Number(l); } }
+    if (respiro) await respiro();
   }
+  /* Mismo volumen percibido en los cuatro, sin saturar */
+  let e = 0; for (let i = 0; i < L; i++) e += S[i] * S[i]; const g = 0.2 / Math.sqrt(e / L); for (let i = 0; i < L; i++) S[i] = Math.tanh(S[i] * g * 1.1) * 0.92;
   return S;
 }

@@ -149,6 +149,8 @@ export function sincronizar({ Store, examId, key, paquete, alGuardar, alPerder }
     await Store.saveAvance(examId, key, Object.assign(paquete(), { ses }), cerrando);
     if (!mio) { mio = true; alGuardar(); }
   });
+  /* ¿Este equipo sigue siendo el dueño del intento? Antes del primer envío, sí */
+  sync.mio = async () => !mio || (await Store.getSesion(examId, key)) === ses;
   return sync;
 }
 export const AVISO_PERDIDO = 'Este intento se abrió en otro equipo o tu docente lo reinició. Cierra esta página y continúa allí, o recárgala.';

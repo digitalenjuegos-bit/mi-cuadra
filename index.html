@@ -3,44 +3,44 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Mi Cuadra</title>
+<title>Cripto Cuadra</title>
 <link rel="stylesheet" href="base/base.css">
 <link rel="stylesheet" href="base/podio.css">
+<link rel="stylesheet" href="juego/podio.css">
 <link rel="stylesheet" href="juego/juego.css">
 </head>
 <body class="ev-page mc-body en-portada">
 <section class="mc-portada" id="portada">
-  <div class="mc-fachada" id="mcFachada" aria-hidden="true"></div>
-  <h1 class="mc-logo">MI CUADRA</h1>
-  <p class="mc-lema">Tu estrategia es secreta. La de tus rivales también.</p>
+  <h1 class="mc-logo">CRIPTO<br>CUADRA<i>_</i></h1>
+  <p class="mc-lema">&gt; Responde. Mina. Descifra la contraseña de tus rivales.</p>
   <div id="inicio"></div>
-  <fieldset class="mc-elige"><legend>Elige tu negocio</legend><div id="mcNegocios"></div></fieldset>
+  <fieldset class="mc-elige"><legend>Elige tu robot</legend><div id="mcNegocios"></div></fieldset>
   <button class="ev-btn azul" id="mcComo" type="button">CÓMO JUGAR</button>
 </section>
 <div class="ev-overlay" id="mcComoCapa" hidden role="dialog" aria-modal="true" aria-label="Cómo jugar">
   <div class="ev-card mc-como"><h2>CÓMO JUGAR</h2>
     <ol>
-      <li><b>Elige una estrategia secreta.</b> Es la clave de tu negocio.</li>
-      <li><b>Responde.</b> Si aciertas, vendes y abres una caja. Varios aciertos seguidos aumentan la venta.</li>
-      <li><b>Abre una de tres cajas.</b> Puede traer clientes, una mejora del local, un día flojo o la oportunidad de competir.</li>
-      <li><b>Compite:</b> escoge a un rival, lee la pista y deduce su estrategia. Si aciertas, te llevas parte de su dinero.</li>
-      <li><b>Cuídate:</b> a ti también pueden deducirte.</li>
-      <li><b>Gana quien tenga más dinero</b> cuando el reloj llegue a cero. Tu nota sale solo de tus aciertos.</li>
+      <li><b>Elige una contraseña secreta.</b> Es un concepto de economía.</li>
+      <li><b>Responde.</b> Si aciertas, minas cripto. Varios aciertos seguidos dan más.</li>
+      <li><b>Elige una de tres salidas ocultas.</b> Puede dar cripto, mejorar tu equipo, no traer nada o dejarte hackear.</li>
+      <li><b>Hackea:</b> escoge a un rival y lee la pista, que es el significado de su contraseña. Si la descifras, te llevas parte de su cripto.</li>
+      <li><b>Cuídate:</b> a ti también pueden hackearte.</li>
+      <li><b>Gana quien tenga más cripto</b> cuando el reloj llegue a cero. Tu nota sale solo de tus aciertos.</li>
+      <li>Hackear aquí es un juego. Entrar en cuentas ajenas de verdad es un delito.</li>
     </ol>
     <div class="ev-row"><button class="ev-btn verde" id="mcComoCerrar" type="button">ENTENDIDO</button></div></div>
 </div>
 <main id="juego" hidden>
   <header class="mc-barra">
-    <div class="mc-dato mc-plata"><small>Dinero</small><b id="mcCaja">$0</b></div>
-    <div class="mc-dato"><small>Venta</small><b id="mcVenta">$20</b></div>
-    <div class="mc-dato"><small>Preguntas</small><b id="mcPreg">0 / 0</b></div>
-    <div class="mc-dato" id="mcRelojCaja" hidden><small>Quedan</small><b id="mcReloj"></b></div>
+    <span class="mc-local" id="mcLocal" aria-hidden="true"></span><span class="mc-secreto" id="mcSecreto" hidden></span>
+    <span class="mc-dato" id="mcRelojCaja" hidden><b id="mcReloj"></b></span>
+    <span class="mc-dato mc-plata"><b id="mcCaja">₿ 0</b></span>
     <button class="mc-ico" id="mcMudo" type="button" aria-label="Sonido">🔊</button>
   </header>
   <div class="mc-evento" id="mcEvento" role="status" hidden></div>
-  <section class="mc-calle" aria-label="Tu negocio"><div class="mc-local" id="mcLocal"></div><div class="mc-fila" id="mcFila" aria-hidden="true"></div>
-    <div class="mc-secreto" id="mcSecreto"></div><div class="mc-puesto" id="mcPuesto" hidden></div><div class="mc-vuela" id="mcVuela" aria-hidden="true"></div></section>
-  <section class="mc-panel" id="mcPanel"></section>
+  <section class="mc-panel" id="mcPanel" tabindex="-1" aria-label="Partida"></section>
+  <footer class="mc-pies"><span>pregunta <b id="mcPreg">0/0</b></span><span>por acierto <b id="mcVenta">₿ 20</b></span><span class="mc-puesto" id="mcPuesto" hidden></span></footer>
+  <div class="mc-lineas" aria-hidden="true"></div><div class="mc-barrido" id="mcBarrido" aria-hidden="true"></div><div class="mc-vuela" id="mcVuela" aria-hidden="true"></div>
   <div class="mc-aviso" id="mcAviso" role="status" hidden></div>
 </main>
 <div id="final"></div>

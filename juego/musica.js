@@ -1,7 +1,7 @@
 /* COPIA COMÚN (original en base-juegos-economia/musica; TRUEKES tiene la suya, con el rock del escape).
    Música de la sala: el docente la elige en su página y suena a la vez en todos los equipos.
    La orden viaja en sala/viva/op/musica como «id de la sala|tema|volumen|inicio», y con el tema «auto», además «|salida|mitad|batalla final|podio»
-   (hora común de cada cambio; 0 = aún no se sabe): Mercado, Desafío, A toda marcha, Duelo final y otra vez Mercado. inicio = hora común en que empieza el compás 1:
+   (hora común de cada cambio; 0 = aún no se sabe): Conexión, Infiltración, Alerta de intrusión, Último minuto y otra vez Conexión. inicio = hora común en que empieza el compás 1:
    cada equipo calcula solo en qué punto va el tema, así también coincide quien entra tarde o vuelve a la página.
    Nunca frena ni detiene la partida: cualquier fallo se ignora. */
 import { JUEGO, FIREBASE_DB_URL, FIREBASE_ROOT, LS } from '../base/config.js';
@@ -64,7 +64,7 @@ export async function controlesMusica(sitio) {
   let m = { tema: 'auto', vol: 1 }, f = [0, 0, 0, 0]; try { const v = JSON.parse(localStorage.getItem(G)); if (v && vale(v.tema) && VOL[v.vol]) m = { tema: v.tema, vol: v.vol }; } catch (e) {}
   let id = '', t0 = Date.now(), aqui = false, mia = null, reloj = null, hora = () => Date.now(), pend = false;
   const c = el('div', 'sala-musica'), av = el('span', 'mu-av'); c.id = 'sMusica'; c.setAttribute('role', 'group'); c.setAttribute('aria-label', 'Música de la partida'); av.setAttribute('aria-live', 'polite');
-  const temas = [['auto', 'Automática'], ...Object.entries(NOMBRES), ['no', 'Sin música']].map(([k, t]) => { const b = el('button', '', t); b.type = 'button'; b.dataset.tema = k; if (k === 'auto') b.title = 'Cambia sola: Mercado en la espera y en el podio, Desafío al empezar y, si la partida tiene reloj, A toda marcha en la segunda mitad'; b.addEventListener('click', () => { if (m.tema === k) return; m.tema = k; pide(true); }); return b; });
+  const temas = [['auto', 'Automática'], ...Object.entries(NOMBRES), ['no', 'Sin música']].map(([k, t]) => { const b = el('button', '', t); b.type = 'button'; b.dataset.tema = k; if (k === 'auto') b.title = 'Cambia sola: Conexión en la espera y en el podio, Infiltración al empezar, Alerta de intrusión en la segunda mitad y Último minuto al final'; b.addEventListener('click', () => { if (m.tema === k) return; m.tema = k; pide(true); }); return b; });
   /* Horas de los cambios, según la sala. La batalla final empieza cuando faltan «final» segundos de la duración prevista */
   const etapas = v => { const i = Number(v.inicio) || 0; if (!i || v.estado === 'espera') return [0, 0, 0, 0]; const d = Number(v.dura) || 0, F = Number(v.final) || 0, b = Math.min((Number(v.dura0) || d) - F, F ? d - 40 : d); return [i, d ? i + b * 500 : 0, d && F ? i + b * 1000 : 0, v.estado === 'fin' ? f[3] || Math.round(hora() + ANTES) : 0].map(Math.round); };
   const vol = el('select'); vol.setAttribute('aria-label', 'Volumen de la música'); [[1, 'Volumen bajo'], [2, 'Volumen medio'], [3, 'Volumen alto']].forEach(([v, t]) => { const o = el('option', '', t); o.value = v; vol.append(o); }); vol.addEventListener('change', () => { m.vol = Number(vol.value); pide(false); });

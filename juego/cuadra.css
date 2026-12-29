@@ -1,11 +1,7 @@
-/* La cuadra en la página del docente */
-.sala-monte.mc-mapa { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 8px; align-content: end; padding: 14px 14px 22px; background: linear-gradient(#9fdcff 0 62%, #d9d4cc 62% 90%, #6c6f7d 90%); clip-path: none; overflow: auto; }
+/* Página del docente: la red del curso sobre fondo de terminal */
+body.ev-page.sala-pag { background: radial-gradient(circle at 50% 40%, #17492a, #06190d 70%) fixed; } .sala-pag h1, .sala-pag .lv-brand, .sala-pag .sala-reloj { font-family: ui-monospace, Menlo, Consolas, monospace; } .sala-pag .lv-brand { color: #7dffb4; }
+.sala-monte.mc-mapa { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; align-content: start; padding: 14px; clip-path: none; overflow: auto; border: 2px solid #39e58c; background: repeating-linear-gradient(#0000 0 2px, #0003 2px 4px), linear-gradient(#39e58c22 1px, #0000 1px) 0 0 / 34px 34px, linear-gradient(90deg, #39e58c22 1px, #0000 1px) 0 0 / 34px 34px, #06190d; }
 .sala-monte.mc-mapa::before, .sala-monte.mc-mapa::after, .sala-monte.mc-mapa > em { display: none; }
-.mc-lote { text-align: center; color: #1f1a33; } .mc-lote svg { width: 100%; max-height: 130px; display: block; }
-.mc-lote b, .mc-lote span { display: block; background: #fff; padding: 2px 6px; font-size: 13px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .mc-lote b { border-radius: 8px 8px 0 0; } .mc-lote span { border-radius: 0 0 8px 8px; font-weight: 700; color: #14603c; }
-.mc-lote.primero b { background: #ffd23f; } .mc-lote.off { opacity: .45; }
+.mc-lote { text-align: center; } .mc-lote svg { width: 100%; height: 11vh; display: block; } .mc-lote b, .mc-lote span { display: block; background: #0b2e1b; color: #d6ffe6; padding: 2px 5px; font: 700 13px/1.4 ui-monospace, Menlo, Consolas, monospace; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .mc-lote span { color: #7dffb4; } .mc-lote.primero b { background: #ffc53d; color: #1c1400; } .mc-lote.off { opacity: .4; }
 .sala-opciones { display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-flow: column; grid-template-rows: auto auto; max-width: 1000px; gap: 4px 10px; } .sala-opciones small { text-align: center; font-size: 13px; }
-.sala-monte.mc-mapa { grid-template-columns: repeat(6, 1fr); } .mc-lote svg { max-height: 14vh; }
-@media (max-width: 800px) { .sala-opciones { grid-template-columns: 1fr 1fr; grid-template-rows: none; grid-auto-flow: row; } .sala-opciones small { display: none; } .sala-monte.mc-mapa { grid-template-columns: repeat(3, 1fr); } }
-/* Los puestos van arriba: se ven sin bajar la página aunque sean doce */
-.sala-monte.mc-mapa { align-content: start; background: linear-gradient(#9fdcff, #d9f0fb); } .mc-lote { background: linear-gradient(transparent 55%, #d9d4cc 55%); border-radius: 0 0 8px 8px; } .mc-lote svg { max-height: 11vh; }
+@media (max-width: 800px) { .sala-opciones { grid-template-columns: 1fr 1fr; grid-template-rows: none; grid-auto-flow: row; } .sala-opciones small { display: none; } .sala-monte.mc-mapa { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
