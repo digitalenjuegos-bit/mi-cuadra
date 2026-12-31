@@ -3,6 +3,7 @@ import { JUEGO, LS } from '../base/config.js';
 import { iniciarEvaluacion } from '../base/estudiante.js';
 import { entrarSala, salaPara, salidaComun, avisoCerrada } from '../base/sala.js';
 import { tarjetaSala } from '../base/sala-hud.js';
+import { pintarEnVivo } from '../base/en-vivo-envio.js';
 import { podioEnJuego } from '../base/podio.js';
 import { avisoTiempo } from '../base/candado.js';
 import { crearVelocidad } from '../base/velocidad.js';
@@ -227,6 +228,18 @@ function cerrarPartida(porHora) {
 }
 sesion.alCerrarse(() => cerrarPartida(true)); sala.alCerrarse(() => cerrarPartida(false));
 sala.mover(() => st.n ? { lugar: respondidas.size, dx: 0, dy: R.sellar(st.n, sala.id + sala.yoId, hora()), puntos: st.n.dinero, prog: respondidas.size / N, llegada: 0 } : { lugar: 0, dx: 0, dy: 0, puntos: 0, prog: 0, llegada: 0 }, dormir);
+/* Pantalla en vivo del docente: este juego no tiene lienzo, así que se dibuja un resumen de la jugada. Nunca lleva la pregunta, las opciones, la pista ni la contraseña */
+const caraViva = {}; function caraDe(c) { const k = st.tipo + c; if (!caraViva[k]) { const i = caraViva[k] = new Image(); i.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="320" height="472" viewBox="-40 -50 80 118">' + figura(st.tipo, { cara: c }) + '</svg>'); } return caraViva[k]; }
+pintarEnVivo((x, w, h) => {
+  const t = performance.now() / 1000, n = st.n, hack = panel.classList.contains('mc-espia') || st.fase === 'rival', cajas = st.fase === 'cajas' && panel.querySelector('.mc-cajas'), golpe = document.body.classList.contains('mc-golpe');
+  const dice = terminado ? 'Partida terminada' : golpe ? '¡Lo hackearon!' : !n || st.fase === 'clave' || st.fase === 'cambiar' ? 'Elige su contraseña' : hack ? 'Hackea a un rival' : cajas ? 'Elige una salida' : vista ? 'Revisa su respuesta' : 'Responde una pregunta', tono = golpe ? '#ff5b6e' : hack ? '#ffb347' : '#39ff9c';
+  x.fillStyle = '#06130f'; x.fillRect(0, 0, w, h); x.strokeStyle = 'rgba(57,255,156,.13)'; x.lineWidth = 1; for (let i = 0; i < 17; i++) { x.beginPath(); x.moveTo(i * 40, 0); x.lineTo(i * 40, h); x.stroke(); } for (let i = 0; i < 10; i++) { const y = (i * 40 + t * 14) % h; x.beginPath(); x.moveTo(0, y); x.lineTo(w, y); x.stroke(); }
+  const c = caraDe(golpe ? 'triste' : pintado || 'feliz'); if (c.complete && c.naturalWidth) x.drawImage(c, 30 + (golpe ? Math.sin(t * 60) * 5 : 0), 60 + Math.sin(t * 3) * 5, 163, 240);
+  x.textAlign = 'left'; x.fillStyle = tono; x.font = '800 30px ui-monospace, Menlo, Consolas, monospace'; x.fillText(dice, 225, 88, 395); x.fillStyle = '#fff'; x.font = '900 58px ui-monospace, Menlo, Consolas, monospace'; x.fillText($('mcCaja').textContent, 225, 162, 395);
+  x.fillStyle = '#a9d8c4'; x.font = '600 20px ui-monospace, Menlo, Consolas, monospace'; x.fillText('por acierto ' + $('mcVenta').textContent + (n && n.racha > 1 ? ' · racha ×' + n.racha : ''), 225, 196, 395);
+  for (let i = 0; i < N; i++) { const a = 390 / N; x.fillStyle = i < respondidas.size ? '#39ff9c' : 'rgba(255,255,255,.18)'; x.fillRect(225 + i * a, 216, a - 4, 12); } x.fillStyle = '#fff'; x.font = '700 18px ui-monospace, Menlo, Consolas, monospace'; x.fillText(respondidas.size + ' de ' + N + ' preguntas', 225, 252);
+  if (cajas) [...cajas.children].slice(0, 3).forEach((b, i) => { x.fillStyle = b.classList.contains('abierta') ? '#ffd95e' : '#14402f'; x.fillRect(225 + i * 100, 270, 86, 66); x.strokeStyle = tono; x.lineWidth = 3; x.strokeRect(225 + i * 100, 270, 86, 66); x.fillStyle = b.classList.contains('abierta') ? '#06130f' : tono; x.font = '900 34px ui-monospace, Menlo, monospace'; x.textAlign = 'center'; x.fillText(b.classList.contains('abierta') ? '✓' : '?', 268 + i * 100, 315); });
+});
 podioEnJuego({ sala, ada: sesion.examen.titulo || '', curso: sesion.estudiante.curso, vel, jugando: () => !terminado && !cerrada, ocupado: () => false });
 
 /* El mismo estudiante entró en otro equipo o en otra pestaña: sigue allí, y esta copia se detiene sin tocar la nota ni la sala */
